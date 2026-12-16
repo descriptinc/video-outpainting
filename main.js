@@ -563,9 +563,7 @@
     });
     video.addEventListener("pause", function () { tile.classList.remove("is-playing"); });
     video.addEventListener("ended", function () { tile.classList.remove("is-playing"); });
-    tile.querySelector(".video-tile__play").addEventListener("click", function () {
-      if (video.paused) { video.play().catch(function () {}); } else { video.pause(); }
-    });
+    bindPlayToggle(tile, video);
     tile.querySelector(".scrubber__track").addEventListener("click", function (e) {
       e.stopPropagation();
       if (!video.duration) return;
@@ -616,6 +614,14 @@
       e.stopPropagation();
       video.muted = !video.muted;
       render();
+    });
+  }
+
+  // A click anywhere on the player plays or pauses it, except on its own controls.
+  function bindPlayToggle(tile, video) {
+    tile.addEventListener("click", function (e) {
+      if (e.target.closest(".scrubber, .video-tile__mute, .video-tile__fs")) return;
+      if (video.paused) { video.play().catch(function () {}); } else { video.pause(); }
     });
   }
 

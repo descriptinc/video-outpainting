@@ -35,6 +35,7 @@
 
 /* sized so tall canvases stay within the viewport and wide ones within the column */
 .op-canvas.video-tile {
+  cursor: pointer;
   aspect-ratio: var(--ar, 16 / 9);
   width: min(100%, calc(var(--canvas-max-h) * var(--arn, 1.7778)));
   margin: 0 auto;
